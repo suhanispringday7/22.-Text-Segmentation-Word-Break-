@@ -1,0 +1,42 @@
+#include <stdio.h>
+char str[50], dict[10][20];
+int n;
+void solve(int idx, char path[]) {
+if (str[idx] == '\0') {
+printf("%s\n", path);
+return;
+}
+char temp[50] = "";
+int k = 0;
+for (int i = idx; str[i]; i++) {
+temp[k++] = str[i];
+temp[k] = '\0';
+int valid = 0;
+for (int d = 0; d < n; d++) {
+int match = 1, p = 0;
+while (dict[d][p] && temp[p]) {
+if (dict[d][p] != temp[p]) { match = 0; break; }
+p++;
+}
+if (match && dict[d][p] == '\0') { valid = 1; break; }
+}
+if (valid) {
+char newpath[100];
+int len = 0;
+while (path[len]) { newpath[len] = path[len]; len++; }
+if (len > 0) newpath[len++] = ' ';
+int t = 0;
+while (temp[t]) newpath[len++] = temp[t++];
+newpath[len] = '\0';
+solve(i + 1, newpath);
+}
+}
+}
+int main() {
+scanf("%s", str);
+scanf("%d", &n);
+for (int i = 0; i < n; i++) scanf("%s", dict[i]);
+char path[10] = "";
+solve(0, path);
+return 0;
+}
